@@ -14,7 +14,7 @@
 const FORM_ENDPOINT="https://script.google.com/macros/s/AKfycbxLl3MQ6NwGbU5VXsqinfjQynyBMFeUpVrtPYnpVqr8A-EBkDhVS33RTjkPxgu0DTVN/exec",GOOGLE_CLIENT_ID="";let V=null;
 function parseNm(t){try{t=decodeURIComponent(String(t||"")).trim()}catch(e){return null}const a=t.split(/[\s_+]+/).filter(Boolean);return a.length>1?{p:a[0],n:a.slice(1).join(" ")}:null}
 try{V=JSON.parse(localStorage.getItem("visitor")||"null")}catch(e){}
-if(!(V&&V.p&&V.n)){V=null;try{const q=new URLSearchParams(location.search),u=q.get("nom")||q.get("v")||q.get("name");V=parseNm(u);
+if(!(V&&V.p&&V.n)){V=null;try{const q=new URLSearchParams(location.search),u=q.get("nom")||q.get("v")||q.get("name");V=parseNm(u);if(V&&q.get("ent"))V.c=q.get("ent").trim().slice(0,80);
 if(!V){const m=document.cookie.match(/(?:^|;\s*)(?:visitor|visiteur)=([^;]*)/);if(m){try{V=JSON.parse(decodeURIComponent(m[1]))}catch(e){V=parseNm(m[1])}}}
 if(V&&V.p&&V.n){try{localStorage.setItem("visitor",JSON.stringify(V))}catch(e){}if(u)history.replaceState(null,"",location.pathname+location.hash)}else V=null}catch(e){V=null}}
 
